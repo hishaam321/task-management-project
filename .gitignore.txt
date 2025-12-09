@@ -1,0 +1,18 @@
+# Spring Boot / Java
+target/
+*.class
+*.jar
+*.war
+*.log
+/.idea/
+*.iml
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

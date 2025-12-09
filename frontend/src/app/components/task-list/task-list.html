@@ -1,0 +1,81 @@
+<div class="container py-5">
+
+  <!-- Header Row -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-white">My Tasks</h2>
+    <button class="btn btn-danger" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Add / Edit Task Card -->
+  <div class="task-card mb-4">
+
+    <h4 class="mb-3">{{ editingId ? 'Edit Task' : 'Add Task' }}</h4>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" formControlName="title" placeholder="Enter task title">
+        <div class="text-danger small" *ngIf="f['title'].touched && f['title'].invalid">
+          Title is required
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="3" formControlName="description" placeholder="Enter task description"></textarea>
+      </div>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" formControlName="completed">
+        <label class="form-check-label">Completed</label>
+      </div>
+
+      <button class="btn btn-primary me-2" type="submit">
+        {{ editingId ? 'Update Task' : 'Add Task' }}
+      </button>
+
+      <button class="btn btn-secondary" type="button" *ngIf="editingId" (click)="cancelEdit()">
+        Cancel
+      </button>
+
+    </form>
+
+    <p class="text-danger mt-2">{{ errorMessage }}</p>
+    <p class="text-success mt-2">{{ successMessage }}</p>
+
+  </div>
+
+  <!-- Task List Card -->
+  <div class="task-card">
+
+    <h4 class="mb-3">Task List</h4>
+
+    <table class="table table-hover table-bordered bg-white rounded">
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Completed</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>{{ task.title }}</td>
+          <td>{{ task.description }}</td>
+          <td>
+            <input type="checkbox" [checked]="task.completed" disabled>
+          </td>
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editTask(task)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteTask(task)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
